@@ -20,9 +20,8 @@ object ChronopostDeliveryService : DeliveryService {
   ): Parcel {
     val shipment = LaPosteApi.getShipment(trackingId)
 
-    // Chronopost only exposes the latest event (with a proper code and date) in `event`.
-    // Its full history lives in `timeline`, but those steps carry neither dates nor codes,
-    // so they can't be turned into history items.
+    // Chronopost's history comes from `event`, which carries codes and dates. Its `timeline`
+    // steps carry neither, so they can't be turned into history items.
     val events = shipment.event.sortedByDescending { it.order }
 
     val status =

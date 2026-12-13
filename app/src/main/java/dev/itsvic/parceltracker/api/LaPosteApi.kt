@@ -48,9 +48,11 @@ internal object LaPosteApi {
         "ET2" -> Status.InTransit // Processing in the expediting country
         "ET3" -> Status.InTransit // Processing in the destination country
         "ET4" -> Status.InTransit // Processing in a transit country
+        "EP1" -> Status.InWarehouse // Waiting for presentation (sorted at the delivery agency)
         "DO1" -> Status.Customs // Entered customs
         "DO2" -> Status.Customs // Out of customs
         "DO3" -> Status.Customs // Held in customs
+        "MD1" -> Status.OutForDelivery // With the delivery driver (seen on Chronopost)
         "MD2" -> Status.OutForDelivery // Distributing
         "ND1" -> Status.DeliveryFailure // Impossible to distribute
         "AG1" -> Status.AwaitingPickup // Awaiting pickup at counter
@@ -60,7 +62,7 @@ internal object LaPosteApi {
         "DI2" -> Status.DeliveryFailure // Distributed to the expeditor (If sent back I suppose)
         "DI3" -> Status.OutForDelivery // Delayed (This probably means still distributing)
         "ID0" -> Status.Customs // Customs information
-        // EP1 (Waiting presentation), PB1 (Issue in progress), PB2 (Issue resolved)
+        // PB1 (Issue in progress), PB2 (Issue resolved)
         // Ignored as unknown statuses, these errors are mid process statuses so
         // it shouldn't be a big deal
         else -> logUnknownStatus(serviceName, code)
@@ -93,8 +95,8 @@ internal object LaPosteApi {
   @JsonClass(generateAdapter = true)
   internal data class Shipment(
       val idShip: String,
-      // Colissimo lists every event here; Chronopost only lists the latest one.
-      // (Chronopost's full history is in `timeline`, but without dates or event codes.)
+      // Both Colissimo and Chronopost list every event here. (Chronopost also has a
+      // `timeline`, but its steps carry no dates or event codes.)
       val event: List<Event> = listOf(),
   )
 
