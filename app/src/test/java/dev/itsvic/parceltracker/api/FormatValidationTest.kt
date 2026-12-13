@@ -1,5 +1,6 @@
 import dev.itsvic.parceltracker.api.AllegroOneBoxDeliveryService
 import dev.itsvic.parceltracker.api.AnPostDeliveryService
+import dev.itsvic.parceltracker.api.ChronopostDeliveryService
 import dev.itsvic.parceltracker.api.DpdPlDeliveryService
 import dev.itsvic.parceltracker.api.FPXDeliveryService
 import dev.itsvic.parceltracker.api.FoxpostDeliveryService
@@ -137,5 +138,16 @@ class FormatValidationTest {
     assertFalse(FoxpostDeliveryService.acceptsFormat("666391234567890"))
     assertFalse(FoxpostDeliveryService.acceptsFormat("Z1234567890"))
     assertFalse(FoxpostDeliveryService.acceptsFormat("12345678901234"))
+  }
+
+  @Test
+  fun chronopost_S10FormatReturnsTrue() {
+    assertTrue(ChronopostDeliveryService.acceptsFormat("XU123456789FR"))
+  }
+
+  @Test
+  fun chronopost_InvalidFormatsReturnFalse() {
+    assertFalse(ChronopostDeliveryService.acceptsFormat("fsjkdkjjksd"))
+    assertFalse(ChronopostDeliveryService.acceptsFormat("12345678901"))
   }
 }
