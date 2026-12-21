@@ -1,0 +1,113 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+  <string name="about_app">À propos de l\'application</string>
+  <string name="add_a_parcel">Ajouter un colis</string>
+  <string name="add_parcel">Ajouter un colis</string>
+  <string name="app_name" translatable="false">Deliveries</string>
+  <string name="archive">Archiver</string>
+  <string name="archive_prompt_question">Voulez-vous archiver ce colis ?</string>
+  <string name="archive_prompt_text">Si vous archivez ce colis, son historique sera conservé sur l\'appareil. Son statut ne sera plus vérifié périodiquement.</string>
+  <string name="channel_description">Notifications concernant le statut actuel du colis</string>
+  <string name="channel_name">Événements liés aux colis</string>
+  <string name="current_status">Statut actuel</string>
+  <string name="delete">Supprimer</string>
+  <string name="delivery_service">Service de livraison</string>
+  <string name="demo_mode">Mode démo</string>
+  <string name="demo_mode_action_block">Action non autorisée en mode démo</string>
+  <string name="demo_mode_detail">Affiche des exemples de colis à des fins de démonstration. N\'affecte pas les données utilisateur.</string>
+  <string name="dhl_api_key_flavor_text">DHL nous impose de demander aux utilisateurs de fournir une clé API. Vous pouvez en obtenir une gratuitement sur le &lt;a href=\"https://developer.dhl.com\"&gt;portail pour les développeurs de l\'API DHL&lt;/a&gt; en vous inscrivant à l\'API \"Shipment Tracking - Unified\".</string>
+  <string name="donate">Faire un don</string>
+  <string name="dump_logs_button">Enregistrer les journaux dans un fichier</string>
+  <string name="edit">Modifier</string>
+  <string name="edit_parcel">Modifier le colis</string>
+  <string name="error_json_conversion">Une erreur est survenue lors de l\'analyse de la réponse, peut-être parce que l\'API a changé.\n\nMessage d\'erreur de conversion JSON :\n%1$s</string>
+  <string name="error_no_api_key_provided">Ce service de livraison nécessite une clé API, mais aucune n\'a été fournie. Consultez les paramètres de l\'application pour plus d\'informations.</string>
+  <string name="error_unexpected_detail">Une erreur inattendue s\'est produite avec le message :\n%1$s.</string>
+  <string name="go_back">Retour</string>
+  <string name="human_name_error_text">Le nom ne doit pas être vide.</string>
+  <string name="ignore">Ignorer</string>
+  <string name="license">Licence</string>
+  <string name="more_options">Plus d\'options</string>
+  <string name="network_failure_detail">Votre appareil ou les serveurs du service sont peut-être hors ligne, ou les informations saisies sont incorrectes.</string>
+  <string name="no_parcels_flavor">Vous n\'avez actuellement aucun colis.</string>
+  <string name="parcel_doesnt_exist_detail">Ce colis n\'existe pas encore sur les serveurs du service de livraison. Vérifiez que les informations le concernant sont correctes.</string>
+  <string name="parcel_history">Historique du colis</string>
+  <string name="parcel_name">Nom</string>
+  <string name="postal_code">Code postal</string>
+  <string name="postal_code_error_text">Le code postal ne doit pas être vide.</string>
+  <string name="property_delivery_time">Date de livraison</string>
+  <string name="property_eta">Livraison estimée</string>
+  <string name="property_weight">Poids</string>
+  <string name="repository">Dépôt</string>
+  <string name="save">Enregistrer</string>
+  <string name="service_4px" translatable="false">4PX</string>
+  <string name="service_allegro_onebox">Allegro OneBox</string>
+  <string name="service_an_post" translatable="false">An Post</string>
+  <string name="service_belpost">Belpost</string>
+  <string name="service_cainiao" translatable="false">Cainiao</string>
+  <string name="service_dhl" translatable="false">DHL</string>
+  <string name="service_dpd_ger">DPD Allemagne</string>
+  <string name="service_dpd_pl">DPD Pologne</string>
+  <string name="service_dpd_uk">DPD Royaume-Uni</string>
+  <string name="service_ekart" translatable="false">eKart</string>
+  <string name="service_error_text">Vous devez sélectionner un service.</string>
+  <string name="service_evri" translatable="false">Evri</string>
+  <string name="service_example">Exemple de service postal</string>
+  <string name="service_foxpost" translatable="false">FOXPOST</string>
+  <string name="service_gls" translatable="false">GLS</string>
+  <string name="service_gls_hungary">GLS Hongrie</string>
+  <string name="service_gls_netherlands">GLS Pays-Bas</string>
+  <string name="service_hermes" translatable="false">Hermes</string>
+  <string name="service_hungarian_post">Service postal hongrois</string>
+  <string name="service_inpost">InPost (Pologne)</string>
+  <string name="service_inpost_it">InPost (Italie)</string>
+  <string name="service_nova_poshta">Nova Post</string>
+  <string name="service_orlen_paczka">Orlen Paczka (Pologne)</string>
+  <string name="service_packeta" translatable="false">Packeta</string>
+  <string name="service_polish_post">Service postal polonais</string>
+  <string name="service_poste_italiane">Service postal italien</string>
+  <string name="service_postnl" translatable="false">PostNL</string>
+  <string name="service_postnord" translatable="false">PostNord</string>
+  <string name="service_sameday_bg">Sameday Bulgarie</string>
+  <string name="service_sameday_hu">Sameday Hongrie</string>
+  <string name="service_sameday_ro">Sameday Roumanie</string>
+  <string name="service_spx_th">SPX Thaïlande</string>
+  <string name="service_ukrposhta">Ukrposhta</string>
+  <string name="service_undefined">Non défini</string>
+  <string name="service_uniuni" translatable="false">UniUni</string>
+  <string name="service_ups" translatable="false">UPS</string>
+  <string name="settings">Paramètres</string>
+  <string name="settings_api_keys">Clés API</string>
+  <string name="settings_experimental">Expérimental</string>
+  <string name="specify_a_postal_code">Indiquer un code postal</string>
+  <string name="specify_postal_code_flavor_text">Facultatif. Vous pouvez parfois accéder à des informations supplémentaires, comme la localisation, grâce au code postal.</string>
+  <string name="status_awaiting_pickup">En attente de retrait</string>
+  <string name="status_customs">Arrivé à la douane</string>
+  <string name="status_customs_cleared">Dédouané</string>
+  <string name="status_customs_held">Retenu à la douane</string>
+  <string name="status_damaged">Endommagé</string>
+  <string name="status_delayed">Retardé</string>
+  <string name="status_delivered">Livré</string>
+  <string name="status_delivered_to_a_safe_place">Livré dans un endroit sûr</string>
+  <string name="status_delivered_to_neighbor">Livré chez un voisin</string>
+  <string name="status_delivery_failure">Échec de la livraison</string>
+  <string name="status_destroyed">Détruit</string>
+  <string name="status_dropped_at_cs">Déposé dans un point de service client</string>
+  <string name="status_in_transit">En transit</string>
+  <string name="status_in_warehouse">Arrivé à l\'entrepôt</string>
+  <string name="status_lockerbox_accepted_parcel">Déposé dans une consigne automatique</string>
+  <string name="status_network_failure">Erreur réseau</string>
+  <string name="status_no_data">Aucune donnée</string>
+  <string name="status_out_for_delivery">En cours de livraison</string>
+  <string name="status_picked_up">Pris en charge</string>
+  <string name="status_picked_up_by_courier">Pris en charge par le coursier</string>
+  <string name="status_pickup_time_ending_soon">Le délai de retrait expire bientôt !</string>
+  <string name="status_preadvice">Pas encore expédié</string>
+  <string name="status_readdressed">Réacheminé vers une autre adresse</string>
+  <string name="status_returned_to_sender">Retourné à l\'expéditeur</string>
+  <string name="status_returning_to_sender">Retour en cours vers l\'expéditeur</string>
+  <string name="status_unknown">Code de statut inconnu</string>
+  <string name="tracking_id">Numéro de suivi</string>
+  <string name="tracking_id_error_text">Le numéro de suivi ne doit pas être vide.</string>
+  <string name="unmetered_only_setting">Mettre à jour uniquement sur les réseaux non tarifés à l\'usage</string>
+  <string name="unmetered_only_setting_detail">Si cette option est activée, Deliveries recherche les mises à jour des colis uniquement sur les connexions non tarifées à l\'usage, comme le Wi-Fi de votre domicile.</string>
+</resources>
