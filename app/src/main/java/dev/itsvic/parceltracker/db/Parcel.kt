@@ -51,5 +51,12 @@ interface ParcelDao {
 
   @Update suspend fun update(parcel: Parcel)
 
+  @Query(
+      "UPDATE Parcel SET isArchived = :archived, archivePromptDismissed = 0 WHERE id = :id AND isArchived != :archived")
+  suspend fun setArchived(id: Int, archived: Boolean): Int
+
+  @Query("UPDATE Parcel SET archivePromptDismissed = 1 WHERE id = :id AND isArchived = 0")
+  suspend fun dismissArchivePrompt(id: Int)
+
   @Delete suspend fun delete(parcel: Parcel)
 }

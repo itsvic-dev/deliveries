@@ -15,6 +15,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
@@ -28,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,10 +66,34 @@ fun ParcelView(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onArchive: () -> Unit,
+    onUnarchive: () -> Unit,
     onArchivePromptDismissal: () -> Unit,
 ) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   var expanded by remember { mutableStateOf(false) }
+
+  var confirmUnarchive by remember(isArchived) { mutableStateOf(false) }
+
+  if (confirmUnarchive) {
+    AlertDialog(
+        onDismissRequest = { confirmUnarchive = false },
+        title = { Text(stringResource(R.string.unarchive)) },
+        text = { Text(stringResource(R.string.unarchive_prompt)) },
+        confirmButton = {
+          TextButton(
+              onClick = {
+                confirmUnarchive = false
+                onUnarchive()
+              }) {
+                Text(stringResource(R.string.unarchive))
+              }
+        },
+        dismissButton = {
+          TextButton(onClick = { confirmUnarchive = false }) {
+            Text(stringResource(android.R.string.cancel))
+          }
+        })
+  }
 
   Scaffold(
       topBar = {
@@ -86,25 +112,37 @@ fun ParcelView(
                   expanded = expanded,
                   onDismissRequest = { expanded = false },
               ) {
-                DropdownMenuItem(
-                    leadingIcon = { Icon(Icons.Filled.Edit, stringResource(R.string.edit)) },
-                    text = { Text(stringResource(R.string.edit)) },
-                    onClick = {
-                      expanded = false
-                      onEdit()
-                    },
-                    contentPadding = MenuItemContentPadding,
-                )
-                if (!isArchived)
-                    DropdownMenuItem(
-                        leadingIcon = {
-                          Icon(
-                              painterResource(R.drawable.archive), stringResource(R.string.archive))
-                        },
-                        text = { Text(stringResource(R.string.archive)) },
-                        onClick = onArchive,
-                        contentPadding = MenuItemContentPadding,
-                    )
+                if (isArchived) {
+                  DropdownMenuItem(
+                      text = { Text(stringResource(R.string.unarchive)) },
+                      onClick = {
+                        expanded = false
+                        confirmUnarchive = true
+                      },
+                      contentPadding = MenuItemContentPadding,
+                  )
+                } else {
+                  DropdownMenuItem(
+                      leadingIcon = { Icon(Icons.Filled.Edit, stringResource(R.string.edit)) },
+                      text = { Text(stringResource(R.string.edit)) },
+                      onClick = {
+                        expanded = false
+                        onEdit()
+                      },
+                      contentPadding = MenuItemContentPadding,
+                  )
+                  DropdownMenuItem(
+                      leadingIcon = {
+                        Icon(painterResource(R.drawable.archive), stringResource(R.string.archive))
+                      },
+                      text = { Text(stringResource(R.string.archive)) },
+                      onClick = {
+                        expanded = false
+                        onArchive()
+                      },
+                      contentPadding = MenuItemContentPadding,
+                  )
+                }
                 DropdownMenuItem(
                     leadingIcon = { Icon(Icons.Filled.Delete, stringResource(R.string.delete)) },
                     text = { Text(stringResource(R.string.delete)) },
@@ -236,6 +274,7 @@ private fun ParcelViewPreview() {
         onEdit = {},
         onDelete = {},
         onArchive = {},
+        onUnarchive = {},
         onArchivePromptDismissal = {},
     )
   }
