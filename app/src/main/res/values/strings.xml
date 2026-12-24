@@ -108,6 +108,8 @@
   <string name="status_unknown">Unknown status code</string>
   <string name="tracking_id">Tracking ID</string>
   <string name="tracking_id_error_text">Tracking ID must not be blank.</string>
+  <string name="unarchive">Unarchive</string>
+  <string name="unarchive_prompt">Remove the saved history and resume tracking? Older events may no longer be available from the carrier.</string>
   <string name="unmetered_only_setting">Update only on unmetered networks</string>
   <string name="unmetered_only_setting_detail">If enabled, Deliveries will look for parcel updates only on unmetered connections, such as your home Wi-Fi.</string>
 </resources>

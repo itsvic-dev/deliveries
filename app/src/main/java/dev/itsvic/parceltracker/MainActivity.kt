@@ -55,8 +55,10 @@ import dev.itsvic.parceltracker.api.getParcel
 import dev.itsvic.parceltracker.db.Parcel
 import dev.itsvic.parceltracker.db.ParcelStatus
 import dev.itsvic.parceltracker.db.ParcelWithStatus
+import dev.itsvic.parceltracker.db.archiveParcel
 import dev.itsvic.parceltracker.db.deleteParcel
 import dev.itsvic.parceltracker.db.demoModeParcels
+import dev.itsvic.parceltracker.db.unarchiveParcel
 import dev.itsvic.parceltracker.ui.theme.ParcelTrackerTheme
 import dev.itsvic.parceltracker.ui.views.AddEditParcelView
 import dev.itsvic.parceltracker.ui.views.HomeView
@@ -301,28 +303,23 @@ fun ParcelAppNavigation(parcelToOpen: Int) {
                   Toast.makeText(context, demoModeActionBlock, Toast.LENGTH_SHORT).show()
                   return@ParcelView
                 }
-                scope.launch(Dispatchers.IO) {
-                  db.parcelDao().update(dbParcel.copy(isArchived = true))
-                  db.parcelHistoryDao()
-                      .insert(
-                          apiParcel!!.history.map {
-                            dev.itsvic.parceltracker.db.ParcelHistoryItem(
-                                description = it.description,
-                                location = it.location,
-                                time = it.time,
-                                parcelId = dbParcel.id,
-                            )
-                          })
+                val scans = apiParcel?.history ?: return@ParcelView
+                scope.launch { db.archiveParcel(dbParcel.id, scans) }
+              },
+              onUnarchive = {
+                if (demoMode) {
+                  Toast.makeText(context, demoModeActionBlock, Toast.LENGTH_SHORT).show()
+                  return@ParcelView
                 }
+                apiParcel = null
+                scope.launch { db.unarchiveParcel(dbParcel.id) }
               },
               onArchivePromptDismissal = {
                 if (demoMode) {
                   Toast.makeText(context, demoModeActionBlock, Toast.LENGTH_SHORT).show()
                   return@ParcelView
                 }
-                scope.launch(Dispatchers.IO) {
-                  db.parcelDao().update(dbParcel.copy(archivePromptDismissed = true))
-                }
+                scope.launch(Dispatchers.IO) { db.parcelDao().dismissArchivePrompt(dbParcel.id) }
               },
           )
     }
