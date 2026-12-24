@@ -8,9 +8,11 @@ import dev.itsvic.parceltracker.R
 import dev.itsvic.parceltracker.misc.defaultRegionsForLanguageCode
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
 import java.time.format.FormatStyle
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import okhttp3.Request
@@ -57,26 +59,8 @@ object UPSDeliveryService : DeliveryService {
     }
 
     val history =
-        details.shipmentProgressActivities!!.map {
-          val gmtDate =
-              LocalDateTime.parse(
-                  "${it.gmtDate.subSequence(0, 4)}-${
-                    it.gmtDate.subSequence(
-                        4,
-                        6
-                    )
-                }-${it.gmtDate.subSequence(6, 8)}T${it.gmtTime}",
-                  DateTimeFormatter.ISO_DATE_TIME)
-          val adjustedDate =
-              gmtDate
-                  .atOffset(ZoneOffset.UTC)
-                  .withOffsetSameInstant(ZoneId.systemDefault().rules.getOffset(gmtDate))
-                  .toLocalDateTime()
-
-          ParcelHistoryItem(
-              Html.fromHtml(it.activityScan, Html.FROM_HTML_MODE_LEGACY).toString(),
-              adjustedDate,
-              it.location)
+        details.history(ZoneId.systemDefault()) {
+          Html.fromHtml(it, Html.FROM_HTML_MODE_LEGACY).toString()
         }
 
     val status =
@@ -181,7 +165,18 @@ object UPSDeliveryService : DeliveryService {
       val shipmentProgressActivities: List<ActivityEntry>?,
       val scheduledDeliveryDateDetail: DeliveryDateDetail?,
       val packageStatusTime: String?,
-  )
+  ) {
+    fun history(zone: ZoneId, decode: (String) -> String): List<ParcelHistoryItem> {
+      val items =
+          shipmentProgressActivities.orEmpty().mapNotNull { scan ->
+            val time = scan.localTime(zone) ?: return@mapNotNull null
+            ParcelHistoryItem(decode(scan.activityScan), time, scan.location)
+          }
+      // Both the parcel view and the notification worker need a real latest scan.
+      if (items.isEmpty()) throw ParcelNonExistentException()
+      return items
+    }
+  }
 
   @JsonClass(generateAdapter = true)
   internal data class PkgMoreInfo(
@@ -193,9 +188,20 @@ object UPSDeliveryService : DeliveryService {
   internal data class ActivityEntry(
       val location: String,
       val activityScan: String,
-      val gmtDate: String,
-      val gmtTime: String,
-  )
+      val gmtDate: String?,
+      val gmtTime: String?,
+  ) {
+    fun localTime(zone: ZoneId): LocalDateTime? {
+      if (gmtDate == null || gmtTime == null) return null
+      return try {
+        val date = LocalDate.parse(gmtDate, DateTimeFormatter.BASIC_ISO_DATE)
+        val time = LocalTime.parse(gmtTime, DateTimeFormatter.ISO_TIME)
+        date.atTime(time).atOffset(ZoneOffset.UTC).atZoneSameInstant(zone).toLocalDateTime()
+      } catch (_: DateTimeParseException) {
+        null
+      }
+    }
+  }
 
   @JsonClass(generateAdapter = true)
   internal data class DeliveryDateDetail(
