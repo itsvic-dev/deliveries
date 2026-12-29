@@ -48,6 +48,7 @@
   <string name="service_dpd_ger">DPD Germany</string>
   <string name="service_dpd_pl">DPD Poland</string>
   <string name="service_dpd_uk">DPD UK</string>
+  <string name="service_dragonfly" translatable="false">Dragonfly</string>
   <string name="service_ekart" translatable="false">eKart</string>
   <string name="service_error_text">You must select a service.</string>
   <string name="service_evri" translatable="false">Evri</string>
