@@ -37,6 +37,7 @@ enum class Service {
   BELPOST,
   DPD_GER,
   DPD_PL,
+  DRAGONFLY,
   FOXPOST,
   GLS_HUNGARY,
   GLS_NETHERLANDS,
@@ -86,6 +87,7 @@ fun getDeliveryService(service: Service): DeliveryService? {
     Service.BELPOST -> BelpostDeliveryService
     Service.DPD_GER -> DpdGerDeliveryService
     Service.DPD_PL -> DpdPlDeliveryService
+    Service.DRAGONFLY -> DragonflyDeliveryService
     Service.FOXPOST -> FoxpostDeliveryService
     Service.GLS_HUNGARY -> GLSHungaryDeliveryService
     Service.GLS_NETHERLANDS -> GLSNetherlandsDeliveryService

@@ -51,6 +51,7 @@ Europe:
 - An Post (IE)
 - Belpost (BY)
 - DPD Poland
+- Dragonfly (NL)
 - FOXPOST (HU)
 - GLS Hungary
 - GLS Netherlands
